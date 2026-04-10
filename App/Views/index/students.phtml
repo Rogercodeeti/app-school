@@ -1,0 +1,259 @@
+ <style>
+.topo{
+  position:relative;
+  top:10px;
+
+}
+
+ </style>
+  <!-- Content Wrapper. Contains page content -->
+  <div class="">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+       <h1>Relação de estudantes</h1>
+    </section>
+   
+    <!-- Main content -->
+    <section class="content">
+      <div class="row">
+        <div class="col-xs-12">
+
+          <div class="box">
+            
+            <!-- /.box-header -->
+            <div class="box-body">
+              <table id="tbcourse" class="table table-bordered table-striped">
+                <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Nome</th>
+                  <th>email</th>
+                  <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($this->view->module as $id => $module) {?>
+                  <tr>
+                    <td><p><?=$module['ds_course']?></p></td>
+                    <td class="course-name"><p><?=$module['ds_module']?></p></td>
+                    <td><p><?=$module['vl_workload']?></p></td>
+                                   
+                    <td class="btn-actions">
+                        <button type="button" 
+                                class="btn btn-primary btn-sm editModule"  
+                                data-id="<?php echo $module['id']; ?>" 
+                                data-ds_course="<?php echo $module['ds_course']; ?>"
+                                data-id_course="<?php echo $module['id_course']; ?>"
+                                data-ds_module="<?php echo $module['ds_module']; ?>"
+                                data-vl_workload="<?php echo $module['vl_workload']; ?>"
+                                data-toggle="modal" 
+                                data-target="#modalEditModule">
+                              <span class="glyphicon glyphicon-edit"></span> Editar
+                        </button>
+
+                        <button type="button" class="btn btn-danger btn-sm btn-delete" 
+                                data-id="<?php echo $module['id'];?>" 
+                                data-toggle="modal" 
+                                data-target="#modalDeleteModule">
+                            <span class="glyphicon glyphicon-trash"></span> Excluir
+                        </button>
+                    </td>
+                 </tr>
+                  <?php } ?>
+                </tbody>
+               
+              </table>
+
+            </div>
+            <!-- /.box-body -->
+          </div>
+          <!-- /.box -->
+            <p><button type="button" class="btn btn-success" data-toggle="modal" data-target="#modalDescricaoModule">Adicionar Disciplina</button></p>
+            
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+  
+  
+<!-- jQuery 2.2.3 -->
+<script src="/plugins/jQuery/jquery-2.2.3.min.js"></script>
+<!-- Bootstrap 3.3.6 -->
+<script src="/bootstrap/js/bootstrap.min.js"></script>
+<!-- DataTables -->
+<script src="/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/plugins/datatables/dataTables.bootstrap.min.js"></script>
+
+<!-- page script -->
+<script>
+   
+   $(document).ready(function() {
+    $('#tbcourse').DataTable({
+        language: {
+            "decimal": ",",
+            "thousands": ".",
+            "lengthMenu": "Mostrar _MENU_ registros por página",
+            "zeroRecords": "Nada encontrado",
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "Nenhum registro disponível",
+            "infoFiltered": "(filtrado de _MAX_ registros no total)",
+            "search": "Pesquisar:",
+            "paginate": {
+                "first": "Primeira",
+                "last": "Última",
+                "next": "Próxima",
+                "previous": "Anterior"
+            },
+            "loadingRecords": "Carregando...",
+            "processing": "Processando...",
+        }
+    });
+});
+
+    
+</script>
+
+
+<!-- Modal -->
+<div class="modal fade" id="modalDescricaoModule" tabindex="-1" role="dialog" aria-labelledby="tituloModal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content custom-modal-content">
+
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">
+          &times;
+        </button>
+        <h4 class="modal-title" id="tituloModal">Cadastrar Disciplina</h4>
+      </div>
+
+      <div class="modal-body">
+        <form id="frmmodule">                 
+           <!-- Campo para selecionar o curso -->
+          <div class="form-group">
+              <label for="id_course">Curso</label>
+              <select name="id_course" id="id_course" class="form-control selectCourse">
+                  <option value="0">--Selecione--</option>
+                  <?php 
+                  	foreach ($this->view->course  as $id_course => $course) 
+								  {?>
+								    <option value="<?php echo $course["id"];?>"><?php echo $course["ds_course"];?></option>
+								  	
+								  <?php }?>
+							                    
+              </select>
+          </div>
+
+          <!-- Campo para o nome da disciplina -->
+          <div class="form-group">
+              <label for="ds_module">Nome da disciplina</label>
+              <input type="text" class="form-control" name="ds_module" id="ds_module" placeholder="Digite o nome da disciplina" required>
+          </div>
+
+          <!-- Campo para carga horária -->
+          <div class="form-group">
+              <label for="nr_carga_horaria">Carga horária (em horas)</label>
+              <input type="number" class="form-control" name="nr_carga_horaria" id="nr_carga_horaria" placeholder="Ex: 40" min="1" required>
+          </div>
+        
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            <input type="submit" class="btn btn-primary" id="btnSalvarCurso" value="Salvar">
+          </div>
+
+          <div id="message" style="display:none;"></div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    <!-- Modal Editar Disciplina -->
+   <div class="modal fade" id="modalEditModule" tabindex="-1" role="dialog" aria-labelledby="tituloModal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content custom-modal-content">
+
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">
+          &times;
+        </button>
+        <h4 class="modal-title" id="tituloModal">Alterar Disciplina</h4>
+      </div>
+
+      <div class="modal-body">
+        <form id="frmeditmodule"> 
+                                  
+           <!-- Campo para selecionar o curso -->
+          <div class="form-group">
+              <label for="id_course">Curso</label>
+              <select name="id_course" id="id_course" class="form-control selectCourse">
+                  <option value="0">--Selecione--</option>
+                  <?php 
+                  	foreach ($this->view->course  as $id_course => $course) 
+								  {?>
+								    <option value="<?php echo $course["id"];?>"><?php echo $course["ds_course"];?></option>
+								  	
+								  <?php }?>
+							                    
+              </select>
+          </div>
+
+          <!-- Campo para o nome da disciplina -->
+          <div class="form-group">
+              <label for="ds_module">Nome da disciplina</label>
+              <input type="text" class="form-control" name="ds_module" id="ds_module" placeholder="Digite o nome da disciplina" required>
+          </div>
+
+          <!-- Campo para carga horária -->
+          <div class="form-group">
+              <label for="vl_workload">Carga horária (em horas)</label>
+              <input type="number" class="form-control" name="vl_workload" id="vl_workload" placeholder="Ex: 40" min="1" required>
+          </div>
+           <input type="hidden" name="edit_id_module" id="edit_id_module">
+        
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            <input type="submit" class="btn btn-primary" id="btnSalvarModulo" value="Salvar">
+          </div>
+
+          <div id="message" style="display:none;"></div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    <!--Modal para janela de exclusão -->
+    <!-- Modal de Confirmação -->
+<div class="modal fade" id="modalDeleteModule" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+    
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title" id="confirmDeleteLabel">Confirmar Exclusão</h4>
+      </div>
+
+      <div class="modal-body">
+        Tem certeza que deseja excluir esta disciplina?
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtnModule">Excluir</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
