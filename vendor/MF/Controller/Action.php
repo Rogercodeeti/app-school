@@ -13,11 +13,20 @@ abstract class Action {
 	protected function render($view, $layout = 'layout') {
 		$this->view->page = $view;
 
+		if ($this->isAjaxRequest()) {
+			$this->content();
+			return;
+		}
+
 		if(file_exists("../App/Views/".$layout.".phtml")) {
 			require_once "../App/Views/".$layout.".phtml";
 		} else {
 			$this->content();
 		}
+	}
+
+	private function isAjaxRequest() {
+		return !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
 	}
 
 	protected function content() {

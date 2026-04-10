@@ -213,10 +213,10 @@
             </span>
           </a>
           <ul class="treeview-menu">
-            <li><a href="#" id="listcourse">Cursos</a></li>
-            <li><a href="#" id="listmodule">Disciplinas</a></li>
-            <li><a href="#" id="liststudent">Alunos</a></li>
-            <li><a href="#" id="listclassroom">Turma</a></li>
+            <li><a href="#" id="listcourse" data-url="/listcourse">Cursos</a></li>
+            <li><a href="#" id="listmodule" data-url="/listmodule">Disciplinas</a></li>
+            <li><a href="#" id="liststudent" data-url="/liststudent">Alunos</a></li>
+            <li><a href="#" id="listclassroom" data-url="/listclassroom">Turma</a></li>
           </ul>
         </li>
       </ul>
@@ -230,7 +230,7 @@
     <!-- Content Header (Page header) -->
     
     <!-- Main content -->
-    <section class="content">
+      <section id="ajax-content" class="content">
        
       <?php if(isset($_SESSION['idcurso']))
          echo 'idcurso '.$_SESSION['idcurso'];?>
@@ -331,14 +331,4 @@
 
 <!-- REQUIRED JS SCRIPTS -->
 
-<!-- jQuery 2.2.3 -->
-<script src="/plugins/jQuery/jquery-2.2.3.min.js"></script>
-<!-- Bootstrap 3.3.6 -->
-<script src="/bootstrap/js/bootstrap.min.js"></script>
-<!-- AdminLTE App -->
-<script src="/dist/js/app.min.js"></script>
-
-<!-- Optionally, you can add Slimscroll and FastClick plugins.
-     Both of these plugins are recommended to enhance the
-     user experience. Slimscroll is required when using the
-     fixed layout. -->
+<!-- AdminLTE App is already loaded by the layout. -->
